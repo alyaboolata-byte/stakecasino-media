@@ -1,0 +1,8 @@
+{
+  "name": "stakecasino-media",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "python3 generate.py && python3 -c \"from pathlib import Path; p=Path('dist/index.html'); p.write_text(p.read_text().replace('<head>', '<head><meta name=\\\"google-site-verification\\\" content=\\\"SBZh4RxYekXJkos0IijQaEUM5zw0Arv3oBR4vxDcUwY\\\"><meta name=\\\"msvalidate.01\\\" content=\\\"0DE36A8DCEE7B75181435A6ED39F3AAC\\\">', 1))\""
+  }
+}
