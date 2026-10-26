@@ -76,6 +76,14 @@ screens = [
     ("stake-originals.webp", "Stake Originals lobby", "Originals lobby"),
 ]
 
+image_sizes = {
+    "/assets/screens/casino-lobby.webp": (1440, 816),
+    "/assets/screens/crash-game.webp": (1600, 784),
+    "/assets/screens/originals-grid.webp": (750, 543),
+    "/assets/screens/sportsbook.webp": (800, 506),
+    "/assets/screens/stake-originals.webp": (1200, 812),
+}
+
 def path_for(locale, route=""):
     return f"/{locale}/" + (f"{route}/" if route else "")
 
@@ -118,7 +126,8 @@ def geo_cards():
     return ''.join(cards)
 
 def image_link(src, alt, cls=""):
-    return f'<a class="image-link {cls}" href="{AFF}" rel="sponsored"><img src="{src}" alt="{escape(alt)}" loading="lazy" width="1200" height="760"></a>'
+    width, height = image_sizes.get(src, (1200, 760))
+    return f'<a class="image-link {cls}" href="{AFF}" rel="sponsored"><img src="{src}" alt="{escape(alt)}" loading="lazy" width="{width}" height="{height}"></a>'
 
 def game_cards(locale):
     rows=[]
