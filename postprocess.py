@@ -41,7 +41,7 @@ def add_tech(t,title,desc,canon,lang,image='/assets/social-preview.png'):
     h=t.xpath('//head')[0]
     for css in t.xpath('//link[@rel="stylesheet"]'):
         if (css.get('href') or '').startswith('/assets/site.css'):
-            css.set('href','/assets/site.css?v=20261026-2')
+            css.set('href','/assets/site.css?v=20261027-3')
     for x in t.xpath('//meta[@property or starts-with(@name,"twitter") or @name="robots" or @name="google-site-verification" or @name="msvalidate.01"]'): x.getparent().remove(x)
     for prop,val in [('og:type','website'),('og:site_name','Stake Casino'),('og:locale',lang.replace('-','_')),('og:title',title),('og:description',desc),('og:url',canon),('og:image',DOMAIN+image),('og:image:type','image/webp' if image.endswith('.webp') else 'image/png'),('og:image:width','1200'),('og:image:height','630'),('og:image:alt',title)]: meta(t,prop=prop,content=val)
     for name,val in [('robots','index,follow'),('twitter:card','summary_large_image'),('twitter:title',title),('twitter:description',desc),('twitter:image',DOMAIN+image),('twitter:image:alt',title),('google-site-verification','SBZh4RxYekXJkos0IijQaEUM5zw0Arv3oBR4vxDcUwY'),('msvalidate.01','0DE36A8DCEE7B75181435A6ED39F3AAC')]: meta(t,name=name,content=val)
@@ -122,8 +122,10 @@ for code,v in GEO.items():
     article=t.xpath('//section[contains(@class,"country-copy")]/article')[0]; article.clear()
     heads=['Regional search intent','Semantic core and page roles','Casino games and Stake Originals','Sportsbook for '+code[-2:].upper(),'Payments, account and mobile access']
     screens=['casino-lobby.webp','stake-originals.webp','originals-grid.webp','sportsbook.webp','crash-game.webp']
+    screen_sizes={'casino-lobby.webp':(1440,816),'stake-originals.webp':(1200,812),'originals-grid.webp':(750,543),'sportsbook.webp':(800,506),'crash-game.webp':(1600,784)}
     for hh,pp,im in zip(heads,paras,screens):
-        h=etree.SubElement(article,'h2');h.text=hh;q=etree.SubElement(article,'p');q.text=pp;a=etree.SubElement(article,'a',href='https://r1wbjhb.com/?p=7dm1',rel='sponsored',**{'class':'image-link'});etree.SubElement(a,'img',src='/assets/screens/'+im,alt=hh,loading='lazy',width='1200',height='675')
+        width,height=screen_sizes[im]
+        h=etree.SubElement(article,'h2');h.text=hh;q=etree.SubElement(article,'p');q.text=pp;a=etree.SubElement(article,'a',href='https://r1wbjhb.com/?p=7dm1',rel='sponsored',**{'class':'image-link'});etree.SubElement(a,'img',src='/assets/screens/'+im,alt=hh,loading='lazy',width=str(width),height=str(height))
     found=t.xpath('//section[contains(@class,"faq")]')
     if found:
         fq=found[0]
