@@ -39,6 +39,9 @@ def meta(t, prop=None, name=None, content=''):
     h.set('content',content);t.xpath('//head')[0].append(h)
 def add_tech(t,title,desc,canon,lang,image='/assets/social-preview.png'):
     h=t.xpath('//head')[0]
+    for css in t.xpath('//link[@rel="stylesheet"]'):
+        if (css.get('href') or '').startswith('/assets/site.css'):
+            css.set('href','/assets/site.css?v=20261026-2')
     for x in t.xpath('//meta[@property or starts-with(@name,"twitter") or @name="robots" or @name="google-site-verification" or @name="msvalidate.01"]'): x.getparent().remove(x)
     for prop,val in [('og:type','website'),('og:site_name','Stake Casino'),('og:locale',lang.replace('-','_')),('og:title',title),('og:description',desc),('og:url',canon),('og:image',DOMAIN+image),('og:image:type','image/webp' if image.endswith('.webp') else 'image/png'),('og:image:width','1200'),('og:image:height','630'),('og:image:alt',title)]: meta(t,prop=prop,content=val)
     for name,val in [('robots','index,follow'),('twitter:card','summary_large_image'),('twitter:title',title),('twitter:description',desc),('twitter:image',DOMAIN+image),('twitter:image:alt',title),('google-site-verification','SBZh4RxYekXJkos0IijQaEUM5zw0Arv3oBR4vxDcUwY'),('msvalidate.01','0DE36A8DCEE7B75181435A6ED39F3AAC')]: meta(t,name=name,content=val)
