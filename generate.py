@@ -232,5 +232,8 @@ sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitem
 (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
 (OUT/"robots.txt").write_text('User-agent: *\nAllow: /\nSitemap: https://stakecasino.media/sitemap.xml\n',encoding="utf-8")
 (OUT/f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY,encoding="utf-8")
+(OUT/"google9caaa3450099ab62.html").write_text("google-site-verification: google9caaa3450099ab62.html\n",encoding="utf-8")
+(OUT/"BingSiteAuth.xml").write_text('<?xml version="1.0"?>\n<users>\n\t<user>0DE36A8DCEE7B75181435A6ED39F3AAC</user>\n</users>',encoding="utf-8")
+(OUT/"yandex_c1ec74ce5347d84a.html").write_text('<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: c1ec74ce5347d84a</body>\n</html>\n',encoding="utf-8")
 (OUT/"404.html").write_text(page("en",""),encoding="utf-8")
 print(f"Generated {len(urls)} indexable pages")

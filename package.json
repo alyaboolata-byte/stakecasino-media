@@ -3,6 +3,6 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "build": "python3 generate.py && python3 postprocess.py"
+    "build": "python3 generate.py && python3 postprocess.py && python3 semantic_upgrade.py"
   }
 }

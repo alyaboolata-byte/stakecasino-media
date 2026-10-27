@@ -1,5 +1,5 @@
 {
-  "buildCommand": "python3 -m pip install --break-system-packages --disable-pip-version-check lxml && npm run build",
+  "buildCommand": "python3 -m pip install --break-system-packages --disable-pip-version-check lxml pillow && npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "trailingSlash": true,
