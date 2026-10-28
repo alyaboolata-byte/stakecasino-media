@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import date
 from html import escape
 from lxml import html, etree
 import json, re
@@ -501,6 +502,7 @@ for p in OUT.rglob("index.html"):
     robots=' '.join(t.xpath('//meta[@name="robots"]/@content')).lower()
     if can and "noindex" not in robots: urls.append(can[0])
 urls=sorted(set(urls))
-sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>2026-10-27</lastmod><changefreq>weekly</changefreq></url>\n' for u in urls)+'</urlset>'
+lastmod = date.today().isoformat()
+sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{lastmod}</lastmod><changefreq>weekly</changefreq></url>\n' for u in urls)+'</urlset>'
 (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
 print(f"Semantic upgrade complete: {len(urls)} canonical URLs")
