@@ -231,6 +231,59 @@ urls += [DOMAIN+'/en-us/',DOMAIN+'/en-ca/',DOMAIN+'/en-au/']
 sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><changefreq>weekly</changefreq></url>\n' for u in urls)+'</urlset>'
 (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
 (OUT/"robots.txt").write_text('User-agent: *\nAllow: /\nSitemap: https://stakecasino.media/sitemap.xml\n',encoding="utf-8")
+
+llms_txt = """# Stake Casino Media
+
+> Independent informational resource about Stake Casino interfaces, account access, casino games, Stake Originals, sportsbook navigation, payments and regional availability. The site is not the operator of Stake and does not claim to be an official Stake domain.
+
+## Primary English pages
+
+- [English hub](https://stakecasino.media/en/): Main overview of casino, games, sportsbook and account access
+- [United States](https://stakecasino.media/en-us/): Stake.us, social casino and US account context
+- [Canada](https://stakecasino.media/en-ca/): Canadian casino, sportsbook, payments and mobile context
+- [Australia](https://stakecasino.media/en-au/): Australian casino, sports and mobile context
+
+## Product sections
+
+- [Casino](https://stakecasino.media/en/casino/): Casino lobby, categories and game discovery
+- [Slots](https://stakecasino.media/en/slots/): Slot catalogue, providers and game information
+- [Live casino](https://stakecasino.media/en/live-casino/): Live tables, blackjack, roulette and game shows
+- [Stake Originals](https://stakecasino.media/en/originals/): Plinko, Mines, Dice and Crash
+- [Sportsbook](https://stakecasino.media/en/sports/): Pre-match and live markets, odds and bet slip
+- [Login](https://stakecasino.media/en/login/): Account access and recovery
+- [Registration](https://stakecasino.media/en/registration/): Account creation flow
+- [Payments](https://stakecasino.media/en/payments/): Deposits, withdrawals and cashier information
+- [Mobile access](https://stakecasino.media/en/app/): Mobile browser and supported access methods
+- [Bonus information](https://stakecasino.media/en/bonus/): Promotion terms and account conditions
+- [VIP](https://stakecasino.media/en/vip/): VIP levels and reward information
+
+## Game guides
+
+- [Plinko](https://stakecasino.media/en/games/plinko/): Board, risk and multiplier controls
+- [Mines](https://stakecasino.media/en/games/mines/): Mine count, tile selection and cash-out
+- [Dice](https://stakecasino.media/en/games/dice/): Target roll, probability and controls
+- [Crash](https://stakecasino.media/en/games/crash/): Multiplier and cash-out mechanics
+- [Blackjack](https://stakecasino.media/en/games/blackjack/): Rules and table interface
+- [Roulette](https://stakecasino.media/en/games/roulette/): Wheel formats and betting layout
+
+## Language hubs
+
+- [Russian](https://stakecasino.media/ru/)
+- [Polish](https://stakecasino.media/pl/)
+- [Portuguese](https://stakecasino.media/pt/)
+- [Ukrainian](https://stakecasino.media/uk/)
+- [German](https://stakecasino.media/de/)
+- [Italian](https://stakecasino.media/it/)
+- [Spanish](https://stakecasino.media/es/)
+- [French](https://stakecasino.media/fr/)
+- [Turkish](https://stakecasino.media/tr/)
+
+## Crawling resources
+
+- [XML sitemap](https://stakecasino.media/sitemap.xml): Complete canonical URL inventory
+- [Robots file](https://stakecasino.media/robots.txt): Crawler access rules
+"""
+(OUT/"llms.txt").write_text(llms_txt.strip()+"\n",encoding="utf-8")
 (OUT/f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY,encoding="utf-8")
 (OUT/"google9caaa3450099ab62.html").write_text("google-site-verification: google9caaa3450099ab62.html\n",encoding="utf-8")
 (OUT/"BingSiteAuth.xml").write_text('<?xml version="1.0"?>\n<users>\n\t<user>0DE36A8DCEE7B75181435A6ED39F3AAC</user>\n</users>',encoding="utf-8")
