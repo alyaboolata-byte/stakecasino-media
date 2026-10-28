@@ -220,7 +220,7 @@ write_page("en-us",geo_page("en-us","United States","us","The US page focuses on
 write_page("en-ca",geo_page("en-ca","Canada","ca","The Canada page gives hockey and North American markets priority, with CAD context explained separately from crypto options."))
 write_page("en-au",geo_page("en-au","Australia","au","The Australia page prioritises mobile use, racing, football codes, cricket and the sports navigation seen in the product."))
 
-root='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stake Casino</title><script>const supported=['ru','pl','en','pt','uk','hi','uz','kk','tg','de','it','es','tr','az','hy','ro-MD','fr'];const raw=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();let lang=supported.find(x=>raw===x.toLowerCase()||raw.startsWith(x.toLowerCase()+'-'))||'en';location.replace('/'+lang+'/');</script><noscript><meta http-equiv="refresh" content="0;url=/en/"></noscript></head><body><a href="/en/">Stake Casino</a></body></html>'''
+root='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="index,follow"><link rel="canonical" href="https://stakecasino.media/en/"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stake Casino</title><script>const supported=['ru','pl','en','pt','uk','hi','uz','kk','tg','de','it','es','tr','az','hy','ro-MD','fr'];const raw=(navigator.languages&&navigator.languages[0]||navigator.language||'en').toLowerCase();let lang=supported.find(x=>raw===x.toLowerCase()||raw.startsWith(x.toLowerCase()+'-'))||'en';location.replace('/'+lang+'/');</script><noscript><meta http-equiv="refresh" content="0;url=/en/"></noscript></head><body><a href="/en/">Stake Casino</a></body></html>'''
 (OUT/"index.html").write_text(root,encoding="utf-8")
 
 urls=[]
@@ -235,5 +235,10 @@ sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitem
 (OUT/"google9caaa3450099ab62.html").write_text("google-site-verification: google9caaa3450099ab62.html\n",encoding="utf-8")
 (OUT/"BingSiteAuth.xml").write_text('<?xml version="1.0"?>\n<users>\n\t<user>0DE36A8DCEE7B75181435A6ED39F3AAC</user>\n</users>',encoding="utf-8")
 (OUT/"yandex_c1ec74ce5347d84a.html").write_text('<html>\n    <head>\n        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">\n    </head>\n    <body>Verification: c1ec74ce5347d84a</body>\n</html>\n',encoding="utf-8")
-(OUT/"404.html").write_text(page("en",""),encoding="utf-8")
+not_found = page("en","")
+not_found = re.sub(r'<link rel="canonical"[^>]*>', '', not_found, count=1)
+not_found = re.sub(r'<title>.*?</title>', '<title>Page not found | Stake Casino</title>', not_found, count=1)
+not_found = re.sub(r'<h1>.*?</h1>', '<h1>Page not found</h1>', not_found, count=1)
+not_found = not_found.replace('<head>', '<head><meta name="robots" content="noindex,follow">', 1)
+(OUT/"404.html").write_text(not_found,encoding="utf-8")
 print(f"Generated {len(urls)} indexable pages")
