@@ -1,6 +1,6 @@
 from pathlib import Path
 from html import escape
-import json
+import json, re
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
