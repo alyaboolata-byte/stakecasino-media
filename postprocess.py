@@ -125,7 +125,7 @@ for code,v in GEO.items():
     screen_sizes={'casino-lobby.webp':(1440,816),'stake-originals.webp':(1200,812),'originals-grid.webp':(750,543),'sportsbook.webp':(800,506),'crash-game.webp':(1600,784)}
     for hh,pp,im in zip(heads,paras,screens):
         width,height=screen_sizes[im]
-        h=etree.SubElement(article,'h2');h.text=hh;q=etree.SubElement(article,'p');q.text=pp;a=etree.SubElement(article,'a',href='https://r1wbjhb.com/?p=7dm1',rel='sponsored',**{'class':'image-link'});etree.SubElement(a,'img',src='/assets/screens/'+im,alt=hh,loading='lazy',width=str(width),height=str(height))
+        h=etree.SubElement(article,'h2');h.text=hh;q=etree.SubElement(article,'p');q.text=pp;a=etree.SubElement(article,'a',href='https://go.apswatchbracelet.com/stakecasino-media',rel='sponsored',**{'class':'image-link'});etree.SubElement(a,'img',src='/assets/screens/'+im,alt=hh,loading='lazy',width=str(width),height=str(height))
     found=t.xpath('//section[contains(@class,"faq")]')
     if found:
         fq=found[0]

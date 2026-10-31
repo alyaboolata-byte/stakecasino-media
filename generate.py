@@ -5,7 +5,7 @@ import json, re
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
 DOMAIN = "https://stakecasino.media"
-AFF = "https://r1wbjhb.com/?p=7dm1"
+AFF = "https://go.apswatchbracelet.com/stakecasino-media"
 INDEXNOW_KEY = "b18d9f7a64c34f72a80625d39fd19c21"
 
 locales = {
