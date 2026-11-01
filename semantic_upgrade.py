@@ -7,7 +7,7 @@ import json, re
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
 DOMAIN = "https://stakecasino.media"
-AFF = "https://r1wbjhb.com/?p=7dm1"
+AFF = "https://go.apswatchbracelet.com/stakecasino-media"
 CLARITY = "z3t71hez6o"
 
 GEO = {
