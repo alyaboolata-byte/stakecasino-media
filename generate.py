@@ -5,8 +5,8 @@ import json, re
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
 DOMAIN = "https://stakecasino.media"
-EUROPE_AFF = "https://get-fastpromo.com/l/6ae0de7bddd4c69b1605a582?sub_id={sub_id_1}&click_id={click_id}"
-TARGET_AFF = "https://get-fastpromo.com/l/6ae0bbe14e6eb0f42f0e9792?sub_id={sub_id_1}&click_id={click_id}"
+EUROPE_AFF = "https://go.apswatchbracelet.com/stakecasino-media"
+TARGET_AFF = "https://go.apswatchbracelet.com/stakecasino-media"
 AFF = EUROPE_AFF
 INDEXNOW_KEY = "b18d9f7a64c34f72a80625d39fd19c21"
 
