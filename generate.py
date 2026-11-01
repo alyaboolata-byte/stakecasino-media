@@ -5,7 +5,9 @@ import json, re
 ROOT = Path(__file__).parent
 OUT = ROOT / "dist"
 DOMAIN = "https://stakecasino.media"
-AFF = "https://go.apswatchbracelet.com/stakecasino-media"
+EUROPE_AFF = "https://get-fastpromo.com/l/6ae0de7bddd4c69b1605a582?sub_id={sub_id_1}&click_id={click_id}"
+TARGET_AFF = "https://get-fastpromo.com/l/6ae0bbe14e6eb0f42f0e9792?sub_id={sub_id_1}&click_id={click_id}"
+AFF = EUROPE_AFF
 INDEXNOW_KEY = "b18d9f7a64c34f72a80625d39fd19c21"
 
 locales = {
@@ -75,6 +77,40 @@ screens = [
     ("crash-game.webp", "Stake Crash game interface", "Crash interface"),
     ("stake-originals.webp", "Stake Originals lobby", "Originals lobby"),
 ]
+
+
+MONEY = {
+    "de": [
+        ("casino-ohne-oasis","Casino ohne OASIS: Zugang, Limits und Auszahlung","Vergleiche Kontozugang, Limits, Zahlung und Auszahlungsprüfung bei internationalen Casino-Angeboten."),
+        ("casino-ohne-lugas","Casino ohne LUGAS: Konto, Einzahlung und Spielregeln","Was sich ohne LUGAS bei Limits und Sitzung ändert und welche Konto- und Zahlungsprüfungen trotzdem gelten."),
+        ("casino-ohne-5-sekunden-regel","Casino ohne 5-Sekunden-Regel: Spieltempo und Kontrolle","Prüfe Einsatz, Tempo, Sitzungsregeln und Kontolimits, bevor du ein Angebot öffnest."),
+        ("online-casino-ohne-deutsche-lizenz","Online Casino ohne deutsche Lizenz: Betreiber und Auszahlung","Internationale Lizenz, Betreiber, Länderzugang, KYC und Zahlungsweg zusammen prüfen."),
+        ("casino-mit-paypal","Casino mit PayPal: Einzahlung, Auszahlung und Kontoinhaber","Verfügbarkeit, Kontoinhaber, Limits und Auszahlungsweg direkt im Konto kontrollieren."),
+        ("casino-schnelle-auszahlung","Casino mit schneller Auszahlung: Status, KYC und Zahlung","Interne Freigabe, Verifizierung und Zahlungszustellung getrennt bewerten."),
+        ("casino-ohne-verifizierung","Casino ohne Verifizierung: wann KYC trotzdem erscheint","Keine sofortige Dokumentenprüfung bedeutet nicht, dass Auszahlung und Sicherheit ohne KYC bleiben."),
+        ("krypto-casino-deutschland","Krypto Casino Deutschland: BTC, USDT und Auszahlung","Wallet, Netzwerk, Adresse, Bestätigungen und Auszahlung als vollständigen Ablauf prüfen.")
+    ],
+    "pl": [
+        ("kasyno-bez-oasis","Kasyno bez OASIS: konto, limity i wypłata","Porównaj dostęp, limity, płatności i kontrolę wypłaty w ofercie międzynarodowej."),
+        ("kasyno-bez-polskiej-licencji","Kasyno bez polskiej licencji: operator i wypłata","Sprawdź operatora, licencję, dostępność kraju, KYC i ścieżkę płatności."),
+        ("nowe-kasyna-online","Nowe kasyna online: konto, płatności i warunki","Nowa marka nie zawsze oznacza nowego operatora. Porównaj regulamin, kasę i wypłatę."),
+        ("najlepsze-kasyno-online","Najlepsze kasyno online: kryteria konta i wypłaty","Oceniaj produkt przez płatności, weryfikację, warunki i obsługę wypłaty."),
+        ("kasyno-blik","Kasyno BLIK: wpłata, właściciel płatności i wypłata","Sprawdź dostępność BLIK, limity, zgodność danych oraz metodę wypłaty."),
+        ("kasyno-szybka-wyplata","Kasyno z szybką wypłatą: status, KYC i płatność","Oddziel czas zatwierdzenia od czasu dostarczenia środków przez operatora płatności."),
+        ("kasyno-bez-weryfikacji","Kasyno bez weryfikacji: kiedy pojawia się KYC","Brak dokumentu przy rejestracji nie wyłącza kontroli wypłaty i bezpieczeństwa."),
+        ("krypto-kasyno","Krypto kasyno: BTC, USDT, sieć i wypłata","Coin, sieć, adres, potwierdzenia i status wypłaty muszą się zgadzać.")
+    ],
+    "it": [
+        ("casino-non-aams","Casino non AAMS: licenza, pagamenti e prelievo","Controlla operatore, licenza internazionale, accesso, KYC e percorso di pagamento."),
+        ("casino-senza-adm","Casino senza ADM: conto, limiti e prelievo","Confronta regole del conto, limiti, pagamenti e verifica del prelievo."),
+        ("casino-con-postepay","Casino con Postepay: deposito, titolare e prelievo","Verifica disponibilità, intestatario, limiti e metodo previsto per il prelievo."),
+        ("casino-con-paypal","Casino con PayPal: deposito, conto e prelievo","Controlla PayPal nel conto, limiti, titolare e percorso di uscita dei fondi."),
+        ("casino-prelievo-veloce","Casino con prelievo veloce: stato, KYC e pagamento","Separa approvazione interna e consegna tramite blockchain o fornitore di pagamento."),
+        ("casino-senza-documenti","Casino senza documenti: quando compare il KYC","Nessun upload iniziale non elimina i controlli su sicurezza e prelievo."),
+        ("bonus-senza-deposito","Bonus senza deposito: rollover, giochi e prelievo","Leggi rollover, giochi validi, puntata massima, scadenza e limite di prelievo."),
+        ("crypto-casino","Crypto casino Italia: BTC, USDT, rete e prelievo","Asset, rete, indirizzo, conferme e stato della transazione devono coincidere.")
+    ]
+}
 
 image_sizes = {
     "/assets/screens/casino-lobby.webp": (1440, 816),
@@ -155,6 +191,27 @@ def schema(locale, title, desc, route=""):
     data={"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":DOMAIN+path_for(locale,route),"inLanguage":locale,"isPartOf":{"@type":"WebSite","name":"Stake Casino","url":DOMAIN}}
     return json.dumps(data, ensure_ascii=False)
 
+
+def money_page(locale, slug, title, desc):
+    canonical = DOMAIN + path_for(locale, slug)
+    index = next(i for i,row in enumerate(MONEY[locale]) if row[0] == slug)
+    alternates = ''.join(f'<link rel="alternate" hreflang="{code}" href="{DOMAIN}{path_for(code,MONEY[code][index][0])}">' for code in ("de","pl","it"))
+    labels = {
+        "de": ("Direkter Vergleich","Zahlungsweg prüfen","Konto und Verifizierung","Auszahlung und Status","Bedingungen vor Einzahlung","Angebot öffnen","Häufige Fragen"),
+        "pl": ("Porównanie","Sprawdź płatność","Konto i weryfikacja","Wypłata i status","Warunki przed wpłatą","Otwórz ofertę","Najczęstsze pytania"),
+        "it": ("Confronto diretto","Verifica il pagamento","Conto e verifica","Prelievo e stato","Condizioni prima del deposito","Apri l'offerta","Domande frequenti")
+    }[locale]
+    paragraphs = {
+        "de": ["Kontrolliere verfügbare Ein- und Auszahlungsmethoden direkt im Konto.","Identität, Zahlungsinhaber und Sicherheitsprüfung können spätestens vor der Auszahlung relevant werden.","Speichere Betrag, Zeitpunkt und Transaktions-ID, damit ein offener Status eindeutig zugeordnet werden kann.","Vergleiche Bonuswert nie ohne Umsatz, Spiele, Einsatzlimit, Frist und maximale Auszahlung."],
+        "pl": ["Sprawdź dostępne metody wpłaty i wypłaty bezpośrednio na koncie.","Tożsamość, właściciel płatności i kontrola bezpieczeństwa mogą być wymagane przed wypłatą.","Zapisz kwotę, czas i identyfikator transakcji, aby jednoznacznie wyjaśnić jej status.","Nie porównuj wartości bonusu bez obrotu, gier, maksymalnej stawki, terminu i limitu wypłaty."],
+        "it": ["Controlla i metodi di deposito e prelievo disponibili direttamente nel conto.","Identità, titolare del pagamento e verifica di sicurezza possono diventare necessari prima del prelievo.","Conserva importo, orario e ID della transazione per identificare con precisione uno stato in sospeso.","Non confrontare il valore del bonus senza rollover, giochi, puntata massima, scadenza e limite di prelievo."]
+    }[locale]
+    sections = ''.join(f'<section><h2>{escape(labels[i+1])}</h2><p>{escape(desc)} {escape(paragraphs[i])}</p><ul><li>{escape(title)}</li><li>{escape(paragraphs[(i+1)%4])}</li><li>{escape(paragraphs[(i+2)%4])}</li></ul></section>' for i in range(4))
+    questions = ''.join(f'<details><summary>{escape(labels[(i%4)+1])}</summary><p>{escape(paragraphs[i])}</p></details>' for i in range(4))
+    graph = json.dumps({"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":canonical,"inLanguage":locale},ensure_ascii=False)
+    reg = locales[locale][3]
+    return f'''<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stake Casino</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canonical}">{alternates}<link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/site.css"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{graph}</script></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="{path_for(locale)}"><img src="/assets/stake-logo.png" alt="Stake"></a><a class="register" href="{AFF}" rel="sponsored nofollow noopener">{escape(reg)}</a></div></header><main><div class="breadcrumbs"><a href="{path_for(locale)}">Stake Casino</a><span>/</span><span>{escape(title)}</span></div><section class="inner-hero"><div><span class="eyebrow">{escape(labels[0])}</span><h1>{escape(title)}</h1><p>{escape(desc)}</p><div class="hero-actions"><a class="primary" href="{AFF}" rel="sponsored nofollow noopener">{escape(labels[5])}</a><a class="secondary" href="{path_for(locale,'payments')}">Payments</a></div></div><a class="image-link" href="{AFF}" rel="sponsored nofollow noopener"><img src="/assets/screens/casino-lobby.webp" alt="{escape(title)}" width="1440" height="816"></a></section><section class="article-layout"><article>{sections}<h2>{escape(labels[6])}</h2>{questions}</article><aside><h3>{escape(title)}</h3><a href="{AFF}" rel="sponsored nofollow noopener">{escape(labels[5])}</a><a href="{path_for(locale,'payments')}">Payments</a><a href="{path_for(locale,'bonus')}">Bonus</a></aside></section></main><footer><div><a href="{AFF}" rel="sponsored nofollow noopener"><img src="/assets/stake-logo.png" alt="Stake"></a><p>stakecasino.media</p></div></footer><div class="mobile-cta"><a href="{AFF}" rel="sponsored nofollow noopener">{escape(reg)}</a></div><script src="/assets/site.js" defer></script></body></html>'''
+
 def page(locale, route=""):
     label, base_title, h1, reg, login = locales[locale]
     rtitle, rdesc = route_data.get(route, (route.replace('-', ' ').title(), "Detailed Stake Casino information for this topic."))
@@ -207,6 +264,9 @@ def geo_page(code,title,flag,angle):
     return f'''<!doctype html><html lang="en-{flag.upper()}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{h1}</title><meta name="description" content="{desc}"><link rel="canonical" href="{canon}"><link rel="alternate" hreflang="en-US" href="{DOMAIN}/en-us/"><link rel="alternate" hreflang="en-CA" href="{DOMAIN}/en-ca/"><link rel="alternate" hreflang="en-AU" href="{DOMAIN}/en-au/"><link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/site.css"><meta property="og:title" content="{h1}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{DOMAIN}/assets/social-preview.png"><script type="application/ld+json">{schema('en',h1,desc,'')}</script></head><body>{header('en','')}{body}<footer><div><a href="{AFF}" rel="sponsored"><img src="/assets/stake-logo.png" alt="Stake"></a><p>Stake Casino information for {title}.</p></div></footer><div class="mobile-cta"><a href="{AFF}" rel="sponsored">Log in</a><a href="{AFF}" rel="sponsored">Register</a></div><script src="/assets/site.js" defer></script></body></html>'''
 
 def write_page(rel, html):
+    locale = rel.split('/')[0]
+    destination = TARGET_AFF if locale in ("de","pl","it") else EUROPE_AFF
+    html = html.replace(EUROPE_AFF, destination)
     p=OUT/rel/"index.html"
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_text(html,encoding="utf-8")
@@ -216,6 +276,10 @@ for locale in locales:
         write_page(path_for(locale,route).strip('/'),page(locale,route))
     for game in games:
         write_page(path_for(locale,'games/'+game[0]).strip('/'),game_page(locale,game))
+
+for locale, rows in MONEY.items():
+    for slug,title,desc in rows:
+        write_page(path_for(locale,slug).strip('/'),money_page(locale,slug,title,desc))
 
 write_page("en-us",geo_page("en-us","United States","us","The US page focuses on the way users search for Stake casino, crypto play and major league markets."))
 write_page("en-ca",geo_page("en-ca","Canada","ca","The Canada page gives hockey and North American markets priority, with CAD context explained separately from crypto options."))
@@ -229,6 +293,7 @@ for locale in locales:
     for route in route_data: urls.append(DOMAIN+path_for(locale,route))
     for game in games: urls.append(DOMAIN+path_for(locale,'games/'+game[0]))
 urls += [DOMAIN+'/en-us/',DOMAIN+'/en-ca/',DOMAIN+'/en-au/']
+urls += [DOMAIN+path_for(locale,slug) for locale,rows in MONEY.items() for slug,title,desc in rows]
 sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><changefreq>weekly</changefreq></url>\n' for u in urls)+'</urlset>'
 (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
 (OUT/"robots.txt").write_text('User-agent: *\nAllow: /\nSitemap: https://stakecasino.media/sitemap.xml\n',encoding="utf-8")
