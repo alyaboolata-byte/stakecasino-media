@@ -505,4 +505,10 @@ urls=sorted(set(urls))
 lastmod = date.today().isoformat()
 sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{lastmod}</lastmod><changefreq>weekly</changefreq></url>\n' for u in urls)+'</urlset>'
 (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
+pt_home=OUT/"pt"/"index.html"
+if pt_home.exists():
+    page_text=pt_home.read_text(encoding="utf-8")
+    reference='<section class="semantic-section"><div><span class="eyebrow">COMPARAÇÃO</span><h2>Alternativas de cassino no Brasil</h2><p>Disponibilidade, suporte e métodos de pagamento precisam ser verificados para cada plataforma. Para ampliar a comparação, consulte a análise de <a href="https://betano.social/pt-br/alternativas-betano/">alternativas à Betano</a>.</p></div></section>'
+    pt_home.write_text(page_text.replace("</main>",reference+"</main>",1),encoding="utf-8")
+
 print(f"Semantic upgrade complete: {len(urls)} canonical URLs")
