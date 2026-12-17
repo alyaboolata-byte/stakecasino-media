@@ -212,6 +212,22 @@ def money_page(locale, slug, title, desc):
     reg = locales[locale][3]
     return f'''<!doctype html><html lang="{locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Stake Casino</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{canonical}">{alternates}<link rel="alternate" hreflang="x-default" href="{DOMAIN}/en/"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/site.css"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:image" content="{DOMAIN}/assets/social-preview.png"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{graph}</script></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="{path_for(locale)}"><img src="/assets/stake-logo.png" alt="Stake"></a><a class="register" href="{AFF}" rel="sponsored nofollow noopener">{escape(reg)}</a></div></header><main><div class="breadcrumbs"><a href="{path_for(locale)}">Stake Casino</a><span>/</span><span>{escape(title)}</span></div><section class="inner-hero"><div><span class="eyebrow">{escape(labels[0])}</span><h1>{escape(title)}</h1><p>{escape(desc)}</p><div class="hero-actions"><a class="primary" href="{AFF}" rel="sponsored nofollow noopener">{escape(labels[5])}</a><a class="secondary" href="{path_for(locale,'payments')}">Payments</a></div></div><a class="image-link" href="{AFF}" rel="sponsored nofollow noopener"><img src="/assets/screens/casino-lobby.webp" alt="{escape(title)}" width="1440" height="816"></a></section><section class="article-layout"><article>{sections}<h2>{escape(labels[6])}</h2>{questions}</article><aside><h3>{escape(title)}</h3><a href="{AFF}" rel="sponsored nofollow noopener">{escape(labels[5])}</a><a href="{path_for(locale,'payments')}">Payments</a><a href="{path_for(locale,'bonus')}">Bonus</a></aside></section></main><footer><div><a href="{AFF}" rel="sponsored nofollow noopener"><img src="/assets/stake-logo.png" alt="Stake"></a><p>stakecasino.media</p></div></footer><div class="mobile-cta"><a href="{AFF}" rel="sponsored nofollow noopener">{escape(reg)}</a></div><script src="/assets/site.js" defer></script></body></html>'''
 
+
+def money_hub(locale):
+    if locale not in MONEY:
+        return ""
+    headings = {
+        "de": ("CASINO-RATGEBER", "Direkte Themen für Deutschland"),
+        "pl": ("PORADNIKI KASYNOWE", "Najważniejsze tematy dla Polski"),
+        "it": ("GUIDE CASINÒ", "Temi principali per l'Italia"),
+    }
+    eyebrow, heading = headings[locale]
+    links = ''.join(
+        f'<a href="{path_for(locale, slug)}">{escape(title)}</a>'
+        for slug, title, desc in MONEY[locale]
+    )
+    return f'<section class="catalog"><div class="section-head"><span>{eyebrow}</span><h2>{heading}</h2></div><div class="related">{links}</div></section>'
+
 def page(locale, route=""):
     label, base_title, h1, reg, login = locales[locale]
     rtitle, rdesc = route_data.get(route, (route.replace('-', ' ').title(), "Detailed Stake Casino information for this topic."))
@@ -230,7 +246,7 @@ def page(locale, route=""):
         <section class="split"><div><span class="eyebrow">CASINO</span><h2>A lobby that separates games by the way people actually browse</h2><p>Stake puts Originals, new releases, slots, live casino, game shows and providers into separate rows. Search sits above the catalogue, while each card identifies the game and studio. This layout makes quick discovery easier on desktop and mobile.</p><a href="{path_for(locale,'casino')}">How the casino works</a></div>{image_link('/assets/screens/stake-originals.webp','Stake Originals catalogue')}</section>
         <section class="split reverse"><div><span class="eyebrow">SPORTSBOOK</span><h2>Live odds, pre-match markets and a visible bet slip</h2><p>The sportsbook groups events by sport and competition. Market buttons show the selection and current price, while the bet slip keeps chosen outcomes together. Country pages explain the events and payment context most relevant to each GEO.</p><a href="{path_for(locale,'sports')}">Explore Stake sports</a></div>{image_link('/assets/screens/sportsbook.webp','Stake sportsbook interface')}</section>
         <section class="info-grid"><article><h2>Stake login and registration</h2><p>Choose the same sign-in method used when the account was created. New visitors can register, confirm their details and move directly to casino or sports.</p><a href="{path_for(locale,'login')}">Login help</a></article><article><h2>Payments and crypto</h2><p>The cashier separates deposits and withdrawals. Available assets and local options vary by account region, so the payment page explains the flow without inventing fixed limits.</p><a href="{path_for(locale,'payments')}">Payment overview</a></article><article><h2>Stake bonus and VIP</h2><p>The approved offer is shown clearly, while ongoing promotions and VIP rewards remain separate so the conditions are easy to compare.</p><a href="{path_for(locale,'bonus')}">Bonus details</a></article></section>
-        <section class="faq"><div class="section-head"><span>FAQ</span><h2>Direct answers about Stake Casino</h2></div>{faq(locale)}</section>
+        {money_hub(locale)}\n        <section class="faq"><div class="section-head"><span>FAQ</span><h2>Direct answers about Stake Casino</h2></div>{faq(locale)}</section>
         <section class="final-cta"><a href="{AFF}" rel="sponsored"><img src="/assets/stake-logo.png" alt="Stake"></a><div><h2>Open Stake Casino</h2><p>Use the approved destination for registration, login, casino games and sports.</p></div><a href="{AFF}" rel="sponsored">{escape(reg)}</a></section>
         </main>'''
     else:
